@@ -194,8 +194,8 @@ let saved; try { saved = localStorage.getItem('mega-lang'); } catch {}
 if (saved === 'en') setLang(saved);
 
 /* ---------- Formulaire de contact (service FormSubmit) ----------
-   Après activation, remplacer CONTACT par le code reçu par e-mail : l'adresse n'apparaîtra plus du tout ici. */
-const CONTACT = ['megalasphere', 'gmail.com'].join('@');
+   CONTACT est le code donné par FormSubmit : l'adresse e-mail n'apparaît pas ici. */
+const CONTACT = 'c7c2b670b7dfcfb74e426dba5a101e1d'; // code FormSubmit, à la place de l'adresse e-mail
 const form = $('contact');
 const say = (fr, en) => { $('c-etat').textContent = lang === 'en' ? en : fr; };
 form.addEventListener('submit', async e => {
