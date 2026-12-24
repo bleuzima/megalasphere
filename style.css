@@ -95,7 +95,7 @@ footer p{margin:0 0 8px}
 .souris input,.souris textarea{cursor:text}
 #disque{position:fixed;left:-8px;top:-8px;z-index:99;width:16px;height:16px;border-radius:50%;background:var(--blue);pointer-events:none}
 /* survol : trait de stabilo, plus fin que le texte */
-.hl,header nav a,.arrows button,#contact button,.mark,.lang button[aria-pressed=false],.gigs a,cite a,footer p a{background:url(img/stabilo.svg?2) no-repeat 0 55%/0 .3em content-box;background-origin:content-box;transition:background-size .28s ease-out}
-.rel>a:hover .hl,.reel>a:hover .hl,.mark:hover,.lang button[aria-pressed=false]:hover,.gigs a:hover,cite a:hover,footer p a:hover,.tiles a:hover .hl,.menu a:hover .hl,.tracks li:hover .t .hl,header nav a:hover,header nav a[aria-current],.arrows button:hover,#contact button:hover{background-size:100% .3em}
-.gigs a,.mark{justify-self:start}.gigs a:hover,cite a:hover,footer p a:hover{text-decoration:none}
-@media(prefers-reduced-motion:reduce){.hl,header nav a,.arrows button,#contact button,.mark,.lang button[aria-pressed=false],.gigs a,cite a,footer p a{transition:none}}
+.hl,header nav a,.arrows button,#contact button,.mark,.lang button[aria-pressed=false],.gigs a,cite a{background:url(img/stabilo.svg?2) no-repeat 0 55%/0 .3em content-box;background-origin:content-box;transition:background-size .28s ease-out}
+.rel>a:hover .hl,.reel>a:hover .hl,.mark:hover,.lang button[aria-pressed=false]:hover,.gigs a:hover,cite a:hover,.tiles a:hover .hl,.menu a:hover .hl,.tracks li:hover .t .hl,header nav a:hover,header nav a[aria-current],.arrows button:hover,#contact button:hover{background-size:100% .3em}
+.gigs a,.mark{justify-self:start}.gigs a:hover,cite a:hover{text-decoration:none}
+@media(prefers-reduced-motion:reduce){.hl,header nav a,.arrows button,#contact button,.mark,.lang button[aria-pressed=false],.gigs a,cite a{transition:none}}
