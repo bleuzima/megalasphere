@@ -315,3 +315,6 @@ addEventListener('pointermove', e => {
   disque.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
 }, { passive: true });
 document.documentElement.addEventListener('pointerleave', () => { disque.hidden = true; });
+
+// menu « Awards » : ouvre la liste en même temps qu'il y mène
+document.querySelector('nav a[href="#awards"]').addEventListener('click', () => { document.querySelector('#awards details').open = true; });

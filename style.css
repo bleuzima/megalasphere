@@ -90,12 +90,20 @@ footer p{margin:0 0 8px}
 @media(max-width:700px){.hero,.album,.bio,footer{grid-template-columns:minmax(0,1fr)}h1{font-size:17.6vw}.intro p{margin-top:8px}#sphere{max-height:none}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.latest{gap:20px 14px}.tiles a{min-height:68px;padding:12px;font-size:16px}.album>a{position:static}.gigs li{grid-template-columns:minmax(0,1fr) auto}.gigs li>div{grid-column:1/-1;grid-row:2}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(max-width:480px){header nav{gap:0;margin-inline:-4px;justify-content:space-between}header nav a{padding-inline:4px}}
+/* Collabs et Awards : listes déroulantes */
+summary{list-style:none}summary::-webkit-details-marker{display:none}
+summary.sub::after,summary.head::before{content:"+";flex:none;font:clamp(40px,4vw,60px)/1 var(--pixel)}
+summary.head::before{order:1}
+[open]>summary.sub::after,[open]>summary.head::before{content:"\2212"}
+details:not([open])>summary.head{margin-bottom:0}
+details:not([open])>summary.sub{margin:0;padding:14px 0;border-bottom:1px solid}
+#collabs details[open]{padding-top:14px}#collabs details[open]:not(:last-child){margin-bottom:clamp(48px,6vw,88px)}
 /* souris : disque bleu dessiné par la page (app.js), sans image de curseur */
 .souris,.souris *{cursor:none}
 .souris input,.souris textarea{cursor:text}
 #disque{position:fixed;left:-8px;top:-8px;z-index:99;width:16px;height:16px;border-radius:50%;background:var(--blue);pointer-events:none}
 /* survol : trait de stabilo, plus fin que le texte */
 .hl,header nav a,.arrows button,#contact button,.mark,.lang button[aria-pressed=false],.gigs a,cite a{background:url(img/stabilo.svg?2) no-repeat 0 55%/0 .3em content-box;background-origin:content-box;transition:background-size .28s ease-out}
-.rel>a:hover .hl,.reel>a:hover .hl,.mark:hover,.lang button[aria-pressed=false]:hover,.gigs a:hover,cite a:hover,.tiles a:hover .hl,.menu a:hover .hl,.tracks li:hover .t .hl,header nav a:hover,header nav a[aria-current],.arrows button:hover,#contact button:hover{background-size:100% .3em}
+summary.sub:hover .hl,.rel>a:hover .hl,.reel>a:hover .hl,.mark:hover,.lang button[aria-pressed=false]:hover,.gigs a:hover,cite a:hover,.tiles a:hover .hl,.menu a:hover .hl,.tracks li:hover .t .hl,header nav a:hover,header nav a[aria-current],.arrows button:hover,#contact button:hover{background-size:100% .3em}
 .gigs a,.mark{justify-self:start}.gigs a:hover,cite a:hover{text-decoration:none}
 @media(prefers-reduced-motion:reduce){.hl,header nav a,.arrows button,#contact button,.mark,.lang button[aria-pressed=false],.gigs a,cite a{transition:none}}
