@@ -316,5 +316,18 @@ addEventListener('pointermove', e => {
 }, { passive: true });
 document.documentElement.addEventListener('pointerleave', () => { disque.hidden = true; });
 
-// menu « Awards » : ouvre la liste en même temps qu'il y mène
-document.querySelector('nav a[href="#awards"]').addEventListener('click', () => { document.querySelector('#awards details').open = true; });
+// menu « Awards » et « Live » : ouvre la liste en même temps qu'il y mène
+for (const id of ['awards', 'live']) document.querySelector(`nav a[href="#${id}"]`).addEventListener('click', () => { document.querySelector(`#${id} details`).open = true; });
+
+// menu plein écran sur mobile
+const boutonMenu = document.querySelector('.bouton-menu');
+const ouvrirMenu = o => {
+  document.documentElement.classList.toggle('menu-ouvert', o);
+  boutonMenu.setAttribute('aria-expanded', o);
+};
+boutonMenu.addEventListener('click', () => ouvrirMenu(boutonMenu.getAttribute('aria-expanded') !== 'true'));
+document.querySelectorAll('header a').forEach(a => a.addEventListener('click', () => ouvrirMenu(false)));
+addEventListener('keydown', e => {
+  if (e.key === 'Escape' && boutonMenu.getAttribute('aria-expanded') === 'true') { ouvrirMenu(false); boutonMenu.focus(); }
+});
+matchMedia('(min-width:701px)').addEventListener('change', () => ouvrirMenu(false));
