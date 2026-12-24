@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Megalasphere — musique, clips et live</title>
+<meta name="description" content="MEGA, alias Megalasphere, rappeur de Vevey : albums, singles, clips et concerts de 2021 à 2025.">
+<meta property="og:title" content="Megalasphere">
+<meta property="og:description" content="Rap, Vevey. Albums, singles, clips et concerts.">
+<meta property="og:type" content="music.musician">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%2308b7e5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=VT323&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#top" data-en="Skip to content">Aller au contenu</a>
+
+<header>
+  <a class="mark" href="#top">Megalasphere</a>
+  <nav aria-label="Sections">
+    <a href="#actu" data-en="Latest">Actu</a>
+    <a href="#sorties" data-en="Releases">Sorties</a>
+    <a href="#clips" data-en="Videos">Clips</a>
+    <a href="#collabs">Collabs</a>
+    <a href="#awards">Awards</a>
+    <a href="#live">Live</a>
+    <a href="#bio">Bio</a>
+  </nav>
+  <div class="tools">
+  <div class="lang" role="group" aria-label="Langue / Language">
+    <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+  <svg class="flag" viewBox="0 0 32 32" role="img" aria-label="Suisse"><path fill="#da291c" d="M0 0h32v32H0z"/><path fill="#fff" d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z"/></svg>
+  <svg class="flag" viewBox="0 0 48 32" role="img" aria-label="Cameroun"><path fill="#007a5e" d="M0 0h16v32H0z"/><path fill="#ce1126" d="M16 0h16v32H16z"/><path fill="#fcd116" d="M32 0h16v32H32zM24.00 10.90L25.15 14.42L28.85 14.42L25.85 16.60L27.00 20.13L24.00 17.95L21.00 20.13L22.15 16.60L19.15 14.42L22.85 14.42z"/></svg>
+  </div>
+</header>
+
+<main id="top" tabindex="-1">
+  <section class="hero">
+    <div class="intro">
+      <h1>Megalasphere</h1>
+      <p data-en="Welcome">Bienvenue</p>
+    </div>
+    <canvas id="sphere" role="img" aria-label="Globe bleu en rotation, dessiné par ses méridiens et ses parallèles"></canvas>
+    <nav class="tiles" id="tiles" aria-label="Comptes officiels"></nav>
+  </section>
+
+  <section id="actu">
+    <div class="head"><h2 data-en="Latest">Actu</h2></div>
+    <div class="latest" id="latest"></div>
+  </section>
+
+  <section id="sorties">
+    <div class="head"><h2 data-en="Releases">Sorties</h2></div>
+    <div id="albums"></div>
+    <article>
+      <div class="sub"><h3>Singles</h3>
+        <div class="arrows" data-reel="covers"><button type="button" aria-label="Singles précédents">←</button><button type="button" aria-label="Singles suivants">→</button></div>
+      </div>
+      <div class="reel" id="covers" tabindex="0" role="group" aria-label="Singles"></div>
+    </article>
+  </section>
+
+  <section id="clips">
+    <div class="head"><h2 data-en="Videos">Clips</h2>
+      <div class="arrows" data-reel="reel"><button type="button" aria-label="Clip précédent">←</button><button type="button" aria-label="Clip suivant">→</button></div>
+    </div>
+    <div class="reel" id="reel" tabindex="0" role="group" aria-label="Clips"></div>
+  </section>
+
+  <section id="collabs">
+    <div class="head"><h2>Collabs</h2></div>
+    <article>
+      <div class="sub"><h3 data-en="Radio and TV">Radio et TV</h3></div>
+      <ol class="gigs" id="medias"></ol>
+    </article>
+    <article>
+      <div class="sub"><h3 data-en="Press">Presse</h3></div>
+      <ol class="gigs" id="presse"></ol>
+    </article>
+    <article>
+      <div class="sub"><h3 data-en="Brands">Marques</h3></div>
+      <ul class="brands" id="marques"></ul>
+    </article>
+  </section>
+
+  <section id="awards">
+    <div class="head"><h2 data-en="Awards and nominations">Awards et nominations</h2></div>
+    <ol class="gigs" id="prix"></ol>
+  </section>
+
+  <section id="live">
+    <div class="head"><h2>Live</h2></div>
+    <ol class="gigs" id="gigs"></ol>
+    <p class="note" data-en="Dates listed by Mx3, Songkick and the venues, among others. No upcoming date found as of 24 December 2026.">Dates recensées notamment par Mx3, Songkick et les salles. Aucune date à venir trouvée au 24 décembre 2026.</p>
+  </section>
+
+  <section id="bio">
+    <div class="head"><h2>Bio</h2><span>Vevey, 18</span></div>
+    <div class="bio">
+      <blockquote>« Sang froid de reptile. Tête dure comme le fer. Tout est carré dans la sphère. »<cite><a href="https://mx3.ch/megalasphere">Mx3</a></cite></blockquote>
+      <div>
+        <p data-en="Immersed in music from an early age by parents who love jazz, MEGA quickly built up a serious musical culture.">Matrixé dès son plus jeune âge par ses parents fans de jazz, MEGA se forge rapidement une sacrée culture musicale.</p>
+        <p data-en="Energy, sincerity and, above all, performance are MEGA’s watchwords on stage. Atmospheric sounds, polished melodies and incisive lyrics make up the Vevey native’s artistic approach.">Énergie, sincérité, mais surtout performance sont les maîtres-mots de MEGA lorsqu’il se produit sur scène. Sonorités atmosphériques, mélodies léchées et lyrics incisifs constituent la proposition artistique du natif de Vevey.</p>
+        <p data-en="After his first release, Mega Mode +, in 2021, MEGA unveiled the 11-track project ZIMA in February 2022. In Switzerland the record was backed by media such as Couleur 3, Tataki, SRF Virus and zweikommasieben in Zurich; by nominations for the m4music Demotape in the hip-hop category, Red Bull’s selection of the 20 best Swiss projects of 2022 and the Tataki Awards for best EP of 2022; and by shows at the Montreux Jazz Festival 2022, Usine Le Rez in Geneva and Kaserne in Basel. The brands G-Shock and Doodah then approached him for national campaigns.">Après avoir sorti son premier opus Mega Mode + en 2021, l’artiste vaudois MEGA a dévoilé en février 2022 son projet de 11 morceaux intitulé ZIMA. Le disque a pu être défendu en Suisse via l’appui de médias tels que Couleur 3, Tataki, SRF Virus ou encore zweikommasieben à Zurich ; par des nominations à la Demotape m4music dans la catégorie hip-hop, à la sélection Red Bull des 20 meilleurs projets suisses 2022 et aux Tataki Awards pour le meilleur EP 2022 ; et encore par des concerts au Montreux Jazz Festival 2022, à l’Usine Le Rez à Genève ou à la Kaserne à Bâle. Il a ensuite été abordé par les marques G-Shock et Doodah pour des campagnes à exposition nationale.</p>
+        <p data-en="In France, the Paris media Red Bull Studios Paris, Hotel Radio Paris and Canal+ Caraïbes helped promote it, proof that his world intrigues beyond the border. In his own words, ZIMA is a way of moving gradually towards the very essence of each discipline, while carrying strong messages and ideas.">En France, ce sont les médias de la capitale Red Bull Studios Paris, Hotel Radio Paris et Canal+ Caraïbes qui ont joué le jeu promotionnel, preuve que l’univers de l’artiste intrigue hors frontières. Selon ce dernier, ZIMA est une façon de se diriger progressivement vers l’essence même de chaque discipline, tout en portant des messages et des idées fortes.</p>
+        <p data-en="MH:H continues that process. The idea behind this project is to create a visual and sonic identity in a strong, raw and spontaneous way. It was promoted on national radio, by Red Bull Switzerland and by the French media Rap Punchline, Rap Minute and Rap Minerz.">MH:H se trouve dans la continuité de ce processus. Avec ce projet, l’idée est de concevoir une identité visuelle et sonore de manière forte, crue et spontanée. Il a été promu via les radios nationales, Red Bull Switzerland ainsi que les médias français Rap Punchline, Rap Minute et Rap Minerz.</p>
+        <p data-en="The “BERGER” video was also nominated for Best Swiss Video Clip at the Solothurn Film Festival.">Le clip de « BERGER » a aussi été nominé au Best Swiss Video Clip, aux Journées de Soleure.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>
+    <p data-en="Shows, collaborations, press">Concerts, collaborations, presse</p>
+    <form id="contact">
+      <label for="c-nom" data-en="Name">Nom</label>
+      <input id="c-nom" name="name" autocomplete="name" maxlength="100" required>
+      <label for="c-mail">E-mail</label>
+      <input id="c-mail" name="email" type="email" autocomplete="email" maxlength="200" required>
+      <label for="c-msg">Message</label>
+      <textarea id="c-msg" name="message" rows="4" maxlength="3000" required></textarea>
+      <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" data-en="Send">Envoyer</button>
+      <p id="c-etat" role="status"></p>
+    </form>
+  </div>
+  <div class="small">
+    <p data-en="Unofficial site, built from public information. Music, covers and video stills belong to their rights holders.">Site non officiel, construit à partir d’informations publiques. Musique, pochettes et images des clips appartiennent à leurs ayants droit.</p>
+    <p>Sources : <a href="https://mx3.ch/megalasphere">Mx3</a>, <a href="https://www.docks.ch/soutien/20221209/mega/">Les Docks</a>, <a href="https://rez-usine.ch/portfolio-item/10-12-22-buds-mairo-vvs-panther/">Le Rez-Usine</a>, <a href="https://www.songkick.com/artists/10190843-mega-la-sphere/gigography">Songkick</a>, <a href="https://music.apple.com/ch/artist/megalasphere/1812870661">Apple Music</a>, <a href="https://www.deezer.com/artist/321833521">Deezer</a>, <a href="https://www.youtube.com/@megalasphere">YouTube</a>, <a href="https://linktr.ee/megalasphere">Linktree</a>, <a href="https://www.mazur-mgmt.com/mega">Mazur MGMT</a></p>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
