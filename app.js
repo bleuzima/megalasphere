@@ -110,9 +110,9 @@ const presse = [
   ['20.08.2019', 'Hypebeast', 'L’EP Mega Mode, « tout droit venu de la sphère »', 'The Mega Mode EP, “tout droit venu de la sphère”', 'Article', 'Article', 'https://hypebeast.com/fr/2019/8/mega-mode-ep-streaming'],
 ];
 const awards = [
-  ['2024', 'Best Swiss Video Clip', '« BERGER », prix du jury, Journées de Soleure et m4music', '“BERGER”, jury prize, Solothurn Film Festival and m4music', 'Nominé', 'Nominated', 'https://fondation-suisa.ch/en/2024/03/25/winners-best-swiss-video-clip-2024-2/'],
+  ['2024', 'Best Swiss Video Clip', '« BERGER », prix du jury, Journées de Soleure et m4music', '“BERGER”, jury prize, Solothurn Film Festival and m4music', 'Nommé', 'Nominated', 'https://fondation-suisa.ch/en/2024/03/25/winners-best-swiss-video-clip-2024-2/'],
   ['12.2022', 'Tataki Awards', 'Finale à l’Undertown, Meyrin', 'Final at Undertown, Meyrin', '3e place', '3rd place', 'https://www.mazur-mgmt.com/mega'],
-  ['2022', 'm4music Demotape Clinic', '« SALAM », catégorie Lyrics & Beats', '“SALAM”, Lyrics & Beats category', 'Nominé', 'Nominated', 'https://mx3.ch/p/12034A'],
+  ['2022', 'm4music Demotape Clinic', '« SALAM », catégorie Lyrics & Beats', '“SALAM”, Lyrics & Beats category', 'Nommé', 'Nominated', 'https://mx3.ch/p/12034A'],
 ];
 const marques = [
   ['G-Shock', 'Campagne nationale', 'National campaign'],
