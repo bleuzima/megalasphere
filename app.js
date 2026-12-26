@@ -41,7 +41,7 @@ const albums = [
   { y: 2023, t: 'MH:H', k: 'EP avec Au6i', ke: 'EP with Au6i', d: '17.02.2023', c: 'mhh', am: 1664375681, sp: '0UI8qpvpRO8VwZZcitI0Pt', tr: [
     ['KILL IT', '4:04', '40QidAvRBD4RAoTha1PFlG', 'bqbfVQqB3yw', 1664376198],
     ['Zoovie', '3:23', '3XvQBEQ88ooY2MRPi10cUQ', '2l2drV_B2lw', 1664376201],
-    ['BERGER', '3:20', '29iYjIuTkZXpVU8mp127bx', 'GQ5ay6iadgg', 1664376215, 'So La Lune'],
+    ['BERGER', '3:20', '29iYjIuTkZXpVU8mp127bx', 'GQ5ay6iadgg', 1664376215, 'So La Lune & Au6i'],
     ['REPTILE', '2:16', '1AqjqvzuFxoH1wry03tfi5', '907b2_HZxLc', 1664376219],
     ['STOP, pt. 2', '2:24', '2et7uxpWNNZeb7d21BsqX1', 'wovHbzmrkEE', 1664376978]] },
   { y: 2022, t: 'ZIMA', k: 'Album', d: '25.02.2022', c: 'zima', am: 1610171485, sp: '3uixZjqRp3rtLT8Q97hdwn', tr: [
@@ -110,9 +110,9 @@ const presse = [
   ['20.08.2019', 'Hypebeast', 'L’EP Mega Mode, « tout droit venu de la sphère »', 'The Mega Mode EP, “tout droit venu de la sphère”', 'Article', 'Article', 'https://hypebeast.com/fr/2019/8/mega-mode-ep-streaming'],
 ];
 const awards = [
-  ['2024', 'Best Swiss Video Clip', '« BERGER », prix du jury, Journées de Soleure et m4music', '“BERGER”, jury prize, Solothurn Film Festival and m4music', 'Nommé', 'Nominated', 'https://fondation-suisa.ch/en/2024/03/25/winners-best-swiss-video-clip-2024-2/'],
+  ['2024', 'Best Swiss Video Clip', '« BERGER », prix du jury, Journées de Soleure et m4music', '“BERGER”, jury prize, Solothurn Film Festival and m4music', 'Nommé', 'Nominated', 'https://fondation-suisa.ch/en/2024/01/22/best-swiss-video-clip-2024-online-voting/'],
   ['12.2022', 'Tataki Awards', 'Finale à l’Undertown, Meyrin', 'Final at Undertown, Meyrin', '3e place', '3rd place', 'https://www.mazur-mgmt.com/mega'],
-  ['2022', 'm4music Demotape Clinic', '« SALAM », catégorie Lyrics & Beats', '“SALAM”, Lyrics & Beats category', 'Nommé', 'Nominated', 'https://mx3.ch/p/12034A'],
+  ['2022', 'm4music Demotape Clinic', '« SALAM », catégorie Lyrics & Beats', '“SALAM”, Lyrics & Beats category', 'Nommé', 'Nominated', ''],
 ];
 const marques = [
   ['G-Shock', 'Campagne nationale', 'National campaign'],
@@ -161,7 +161,7 @@ $('albums').innerHTML = albums.sort((a, b) => b.y - a.y).map(a => `<article id="
 $('reel').innerHTML = clips.map(([t, s, v]) => `<a href="${YT + v}"><img src="img/v_${v}.jpg" width="1280" height="720" alt="" loading="lazy"><h3><span class="hl">${t}</span></h3><p>${s}, YouTube ↗</p></a>`).join('');
 // logo : img/media_<nom>.webp, d'après le dernier nom cité (« URBN, OneTV » donne onetv)
 const slug = n => n.split(', ').pop().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ /g, '-');
-const item = ([d, n, f, e, k, ke, u]) => `<li><time>${d}</time><div class="media"><img src="img/media_${slug(n)}.webp" alt="" width="64" height="64" loading="lazy"><div><h3>${n}</h3><p data-en="${esc(e)}">${f}</p></div></div><a href="${u}" aria-label="${k}, ${esc(n)}" data-en="${ke}">${k}</a></li>`;
+const item = ([d, n, f, e, k, ke, u]) => `<li><time>${d}</time><div class="media"><img src="img/media_${slug(n)}.webp" alt="" width="64" height="64" loading="lazy"><div><h3>${n}</h3><p data-en="${esc(e)}">${f}</p></div></div>${u ? `<a href="${u}" aria-label="${k}, ${esc(n)}" data-en="${ke}">${k}</a>` : `<span data-en="${ke}">${k}</span>`}</li>`;
 $('feats').innerHTML = feats.map(([d, t, a, m, c, s, am, v], i) => `<li><time>${d}</time><div class="media"><img src="img/feat_${c}.webp" alt="" width="64" height="64" loading="lazy"><div><h3>${t}</h3><p>${esc(a)}</p><p class="morceaux">${m.join(', ')}</p></div></div><button type="button" class="more" aria-expanded="false" aria-controls="f${i}" aria-label="${esc(t)} : ${['Spotify', am && 'Apple Music', v && 'YouTube'].filter(Boolean).join(', ')}">...</button><div class="menu" id="f${i}" hidden>${[['Spotify', SP + 'album/' + s], am && ['Apple Music', AM + am], v && ['YouTube', v.startsWith('http') ? v : YT + v]].filter(Boolean).map(([n, u]) => `<a href="${u}"><span class="hl">${n}</span></a>`).join('')}</div></li>`).join('');
 $('medias').innerHTML = medias.map(item).join('');
 $('presse').innerHTML = presse.map(item).join('');
