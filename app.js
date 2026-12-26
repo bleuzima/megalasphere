@@ -74,7 +74,7 @@ const clips = [
   ['ALPHA FREESTYLE', '2021', 'vMOqo5z6u6Y'], ['SALAM', '2021', 'LIghL5tEEq8'],
   ['NUMERO UNO', 'feat. Comme1Flocon, 2021', '_Ryh-h5GgwI'], ['DISCIPLINE', '2021', 'NL6TNR-3fVs'],
 ];
-// albums d'autres artistes : date, album, artiste, morceaux avec MEGA, pochette (img/feat_…), album Spotify, album Apple Music, vidéo YouTube du morceau (vide = pas trouvé)
+// albums d'autres artistes : date, album, artiste, morceaux avec MEGA, pochette (img/feat_…), album Spotify, album Apple Music, vidéo YouTube du morceau ou lien complet (vide = pas trouvé)
 const feats = [
   ['13.09.2024', 'KUSH N KOFFEE', 'Skinny Stylus', ['SHIT AIN’T BEEN THA SAME'], 'kush-n-koffee', '1ae4cVFcuAmUZdvRyGx68Y', '1764960942', 'm_h0YZ3XEsw'],
   ['03.05.2024', 'ZÉRO°C', 'Mempo & Nae', ['WINSTON'], 'zero-c', '2u8qUbRDSqoKywn1fU98Ec', '1743012618', 'zhlKJF3lLlU'],
@@ -86,7 +86,7 @@ const feats = [
   ['25.12.2020', 'Tvdz, Vol. 1', 'Compilation', ['Apprécie', 'Allo la cosa', 'Bando'], 'tvdz-vol-1', '1xWz6ABA82uKfunmCybWsh', '1547272917', ''],
   ['14.08.2020', '11 de Légende', 'Jeune Hustler', ['Gizeh'], '11-de-legende', '2LCDw23YGtXTWWKIvZoAl2', '1527350457', 'LDzcN5hH1rk'],
   ['29.11.2019', 'N10', 'Jeune Hustler', ['Rallye'], 'n10', '13dyM8dqrXNdFOjirYYjdf', '1489054040', ''],
-  ['18.03.2018', 'Polus Gamos', 'Tyler L’As', ['GPLT', 'Lionceau', 'Zbeul', 'CTRL', 'VVV', 'Cafe Latte', 'Esprit', 'Cassius Clay'], 'polus-gamos', '4zel42l8AEX4xyybDNBdZH', '1361067062', ''],
+  ['18.03.2018', 'Polus Gamos', 'Tyler L’As', ['GPLT', 'Lionceau', 'Zbeul', 'CTRL', 'VVV', 'Cafe Latte', 'Esprit', 'Cassius Clay'], 'polus-gamos', '4zel42l8AEX4xyybDNBdZH', '1361067062', 'https://www.youtube.com/playlist?list=OLAK5uy_nVWBIbGrNtEWD_QnAHeERUFQ0mzrj5ANA'],
 ];
 // collabs : date, média, détail (fr, en), type (fr, en), lien
 const medias = [
@@ -162,7 +162,7 @@ $('reel').innerHTML = clips.map(([t, s, v]) => `<a href="${YT + v}"><img src="im
 // logo : img/media_<nom>.webp, d'après le dernier nom cité (« URBN, OneTV » donne onetv)
 const slug = n => n.split(', ').pop().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ /g, '-');
 const item = ([d, n, f, e, k, ke, u]) => `<li><time>${d}</time><div class="media"><img src="img/media_${slug(n)}.webp" alt="" width="64" height="64" loading="lazy"><div><h3>${n}</h3><p data-en="${esc(e)}">${f}</p></div></div><a href="${u}" aria-label="${k}, ${esc(n)}" data-en="${ke}">${k}</a></li>`;
-$('feats').innerHTML = feats.map(([d, t, a, m, c, s, am, v], i) => `<li><time>${d}</time><div class="media"><img src="img/feat_${c}.webp" alt="" width="64" height="64" loading="lazy"><div><h3>${t}</h3><p>${esc(a)}</p><p class="morceaux">${m.join(', ')}</p></div></div><button type="button" class="more" aria-expanded="false" aria-controls="f${i}" aria-label="${esc(t)} : ${['Spotify', am && 'Apple Music', v && 'YouTube'].filter(Boolean).join(', ')}">...</button><div class="menu" id="f${i}" hidden>${[['Spotify', SP + 'album/' + s], am && ['Apple Music', AM + am], v && ['YouTube', YT + v]].filter(Boolean).map(([n, u]) => `<a href="${u}"><span class="hl">${n}</span></a>`).join('')}</div></li>`).join('');
+$('feats').innerHTML = feats.map(([d, t, a, m, c, s, am, v], i) => `<li><time>${d}</time><div class="media"><img src="img/feat_${c}.webp" alt="" width="64" height="64" loading="lazy"><div><h3>${t}</h3><p>${esc(a)}</p><p class="morceaux">${m.join(', ')}</p></div></div><button type="button" class="more" aria-expanded="false" aria-controls="f${i}" aria-label="${esc(t)} : ${['Spotify', am && 'Apple Music', v && 'YouTube'].filter(Boolean).join(', ')}">...</button><div class="menu" id="f${i}" hidden>${[['Spotify', SP + 'album/' + s], am && ['Apple Music', AM + am], v && ['YouTube', v.startsWith('http') ? v : YT + v]].filter(Boolean).map(([n, u]) => `<a href="${u}"><span class="hl">${n}</span></a>`).join('')}</div></li>`).join('');
 $('medias').innerHTML = medias.map(item).join('');
 $('presse').innerHTML = presse.map(item).join('');
 $('prix').innerHTML = awards.map(item).join('');
