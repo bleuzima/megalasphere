@@ -16,22 +16,21 @@ const links = [
   ['X', 'https://x.com/megalasphere'],
 ];
 // titre, date, invités, pochette, page Spotify, vidéo YouTube
-// (les liens « search/ » ouvrent une recherche Spotify : remplacer par « album/… » ou « track/… » si connu)
 const latest = [
   ['bugatti', '05.09.2025', '', 'bugatti', 'album/5nQ0BpQzBPS6zFzgf5NaPA', 'jRCxjtGDeaE'],
-  ['Ingrid', '11.07.2025', 'feat. Zaïko ZK', 'ingrid', 'search/megalasphere%20ingrid', 'vttvx3fySGc'],
-  ['Los Poderes', '21.06.2025', 'El Killo, Megalasphere & KHK', 'lospoderes', 'search/megalasphere%20los%20poderes', 'ICOj3hznVxI'],
-  ['No drama', '06.06.2025', '', 'nodrama', 'search/megalasphere%20no%20drama', 'IYSgIYb1pKM'],
+  ['Ingrid', '11.07.2025', 'feat. Zaïko ZK', 'ingrid', 'album/0JDWjCJl7iurx8kMjLIgVC', 'vttvx3fySGc'],
+  ['Los Poderes', '21.06.2025', 'El Killo, Megalasphere & KHK', 'lospoderes', 'track/4n6NMLUMWlKJk1cDjdieHw', 'ICOj3hznVxI'],
+  ['No drama', '06.06.2025', '', 'nodrama', 'album/1F0fQa2lJGQISOSHEYjxey', 'IYSgIYb1pKM'],
 ];
 // tous les singles, 2025 compris ; lien Spotify ou vidéo vide = pas trouvé
 const singles = [
   ...latest,
   ['BERGER', '27.01.2023', 'avec So La Lune & Au6i', 'berger', 'album/3jtNHcCGZoB21Flg0ds7DP', 'GQ5ay6iadgg'],
-  ['Zoovie', '09.09.2022', '', 'zoovie', 'track/3XvQBEQ88ooY2MRPi10cUQ', '2l2drV_B2lw'],
+  ['Zoovie', '09.09.2022', '', 'zoovie', 'album/6WhcMsUKBlBSk66MNjEavu', '2l2drV_B2lw'],
   ['MAXI POUR LE MINI', '17.06.2022', '', 'maxi', 'album/3Sa2CsqJCzr5hCEuIjSdAR', '1hqhfAfaEhI'],
   ['ALPHA FREESTYLE', '16.12.2021', '', 'v_vMOqo5z6u6Y', '', 'vMOqo5z6u6Y'],
   ['Salam', '24.09.2021', '', 'salam', 'album/28J3ycHXsjjPD2aI3uSzPI', 'LIghL5tEEq8'],
-  ['Numero uno', '27.08.2021', 'feat. Comme1Flocon', 'numerouno', 'search/megalasphere%20numero%20uno', '_Ryh-h5GgwI'],
+  ['Numero uno', '27.08.2021', 'feat. Comme1Flocon', 'numerouno', 'album/5vUxzg80923OOCx6ygUJhK', '_Ryh-h5GgwI'],
   ['Dans ta fête', '10.01.2021', '', 'danstafete', 'album/4ERXGNeXPlkdSPOPDyJ9Ex', ''],
   ['Zeyo', '17.04.2020', '', 'zeyo', 'album/3YXg9LSAmLvxASiU6cgfTV', ''],
   ['SUR LA CARTE', '11.08.2019', '', 'v_TCs82QxmZn0', '', 'TCs82QxmZn0'],
@@ -74,6 +73,20 @@ const clips = [
   ['ZIMA release party', 'Lausanne, 2022', 'GaEaf0i9Ue4'], ['HOLÀ', '2022', 'omJQAwiKfZg'],
   ['ALPHA FREESTYLE', '2021', 'vMOqo5z6u6Y'], ['SALAM', '2021', 'LIghL5tEEq8'],
   ['NUMERO UNO', 'feat. Comme1Flocon, 2021', '_Ryh-h5GgwI'], ['DISCIPLINE', '2021', 'NL6TNR-3fVs'],
+];
+// albums d'autres artistes : date, album, artiste, morceaux avec MEGA, pochette (img/feat_…), album Spotify, album Apple Music, vidéo YouTube du morceau (vide = pas trouvé)
+const feats = [
+  ['13.09.2024', 'KUSH N KOFFEE', 'Skinny Stylus', ['SHIT AIN’T BEEN THA SAME'], 'kush-n-koffee', '1ae4cVFcuAmUZdvRyGx68Y', '1764960942', 'm_h0YZ3XEsw'],
+  ['03.05.2024', 'ZÉRO°C', 'Mempo & Nae', ['WINSTON'], 'zero-c', '2u8qUbRDSqoKywn1fU98Ec', '1743012618', 'zhlKJF3lLlU'],
+  ['18.09.2023', 'L’Ast', 'Tyler L’As', ['Megal’as'], 'last', '16K3XL5myTnEb6jpmJxNz6', '1704839754', 'GUCdtRHK1KU'],
+  ['30.10.2022', 'Yd', 'Yvdre', ['G Wagon'], 'yd', '6g3idNd4JSA8h0URpSNJm3', '1651343069', 'vEluOIxbeg0'],
+  ['23.09.2022', 'LINGO 2', 'Skinny Stylus', ['ASSASSINE'], 'lingo-2', '03FhccmoSb5VondD1GwVuz', '1645563316', 'QhOrs76rqao'],
+  ['29.04.2022', 'LINGO', 'Skinny Stylus', ['Piqûre Aux Lèvres / Payroll'], 'lingo', '5HFcCd92xaoGeMBPSyGD5h', '1620066180', 'XYCHyRJvQ3g'],
+  ['17.09.2021', 'Fuck 12', 'Jeune Hustler', ['Virgule'], 'fuck-12', '7c2yXEfClmfHCIFpnk6vpi', '1586340562', 'A3e7m1EAsCw'],
+  ['25.12.2020', 'Tvdz, Vol. 1', 'Compilation', ['Apprécie', 'Allo la cosa', 'Bando'], 'tvdz-vol-1', '1xWz6ABA82uKfunmCybWsh', '1547272917', ''],
+  ['14.08.2020', '11 de Légende', 'Jeune Hustler', ['Gizeh'], '11-de-legende', '2LCDw23YGtXTWWKIvZoAl2', '1527350457', 'LDzcN5hH1rk'],
+  ['29.11.2019', 'N10', 'Jeune Hustler', ['Rallye'], 'n10', '13dyM8dqrXNdFOjirYYjdf', '1489054040', ''],
+  ['18.03.2018', 'Polus Gamos', 'Tyler L’As', ['GPLT', 'Lionceau', 'Zbeul', 'CTRL', 'VVV', 'Cafe Latte', 'Esprit', 'Cassius Clay'], 'polus-gamos', '4zel42l8AEX4xyybDNBdZH', '1361067062', ''],
 ];
 // collabs : date, média, détail (fr, en), type (fr, en), lien
 const medias = [
@@ -129,7 +142,7 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 // la pochette ouvre Spotify, ou YouTube si le titre n'y est pas
 const rel = ([t, d, w, c, s, v]) => `<div class="rel"><a href="${s ? SP + s : YT + v}"><img src="img/${c}.jpg" width="1000" height="1000" alt="" loading="lazy"><h3><span class="hl">${esc(t)}</span></h3></a>${w ? `<p>${esc(w)}</p>` : ''}<p>${d}</p></div>`;
 
-$('tiles').innerHTML = links.map(([n, u]) => `<a href="${u}"><span class="hl">${n}</span><span aria-hidden="true">↗</span></a>`).join('');
+$('tiles').innerHTML = links.map(([n, u]) => `<a href="${u}" title="${n}"><span class="hl"><img src="img/pf_${n.toLowerCase().replace(' ', '')}.png?2" alt="${n}"></span><span aria-hidden="true">↗</span></a>`).join('');
 $('latest').innerHTML = latest.map(rel).join('');
 $('covers').innerHTML = singles.map(rel).join('');
 $('albums').innerHTML = albums.sort((a, b) => b.y - a.y).map(a => `<article id="a${a.y}">
@@ -149,6 +162,7 @@ $('reel').innerHTML = clips.map(([t, s, v]) => `<a href="${YT + v}"><img src="im
 // logo : img/media_<nom>.webp, d'après le dernier nom cité (« URBN, OneTV » donne onetv)
 const slug = n => n.split(', ').pop().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ /g, '-');
 const item = ([d, n, f, e, k, ke, u]) => `<li><time>${d}</time><div class="media"><img src="img/media_${slug(n)}.webp" alt="" width="64" height="64" loading="lazy"><div><h3>${n}</h3><p data-en="${esc(e)}">${f}</p></div></div><a href="${u}" aria-label="${k}, ${esc(n)}" data-en="${ke}">${k}</a></li>`;
+$('feats').innerHTML = feats.map(([d, t, a, m, c, s, am, v], i) => `<li><time>${d}</time><div class="media"><img src="img/feat_${c}.webp" alt="" width="64" height="64" loading="lazy"><div><h3>${t}</h3><p>${esc(a)}</p><p class="morceaux">${m.join(', ')}</p></div></div><button type="button" class="more" aria-expanded="false" aria-controls="f${i}" aria-label="${esc(t)} : ${['Spotify', am && 'Apple Music', v && 'YouTube'].filter(Boolean).join(', ')}">...</button><div class="menu" id="f${i}" hidden>${[['Spotify', SP + 'album/' + s], am && ['Apple Music', AM + am], v && ['YouTube', YT + v]].filter(Boolean).map(([n, u]) => `<a href="${u}"><span class="hl">${n}</span></a>`).join('')}</div></li>`).join('');
 $('medias').innerHTML = medias.map(item).join('');
 $('presse').innerHTML = presse.map(item).join('');
 $('prix').innerHTML = awards.map(item).join('');

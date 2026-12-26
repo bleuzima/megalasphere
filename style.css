@@ -64,7 +64,7 @@ article{margin-bottom:clamp(48px,6vw,88px)}article:last-child{margin-bottom:0}#a
 .gigs h3{font-size:clamp(34px,3.5vw,52px);line-height:1}
 .gigs p{margin:4px 0 0}
 .gigs .media{display:flex;gap:18px;align-items:center}.media img{flex:none;width:64px;height:64px}.media div{min-width:0}
-.gigs li:has(.media){align-items:center}
+.gigs li:has(.media){align-items:center}.gigs .morceaux{margin-top:0;font-size:14px}
 .sub+.gigs{border-top:1px solid}
 .brands{list-style:none;display:flex;flex-wrap:wrap;gap:1px;margin:0;padding:1px;background:var(--ink)}
 .brands li{text-align:center;flex:1 1 min(200px,40%);min-width:0;padding:0 0 18px;background:var(--paper)}.brands li>:not(img){margin-inline:clamp(10px,3.5vw,18px)}.brands img{display:block;width:100%;height:130px;padding:15px 0;margin-bottom:16px;border-bottom:1px solid;object-fit:contain}.brands p{margin:4px 0 0;font-size:14px}
@@ -133,3 +133,15 @@ header,footer,main>section:not(.hero),.hero>:not(canvas){transition:opacity .9s 
 .ouverture .hero{border-color:transparent;transition:none}
 .ouverture #sphere{transform:translate(var(--dx,0),var(--dy,0));transition:none}
 @media(prefers-reduced-motion:reduce){header,footer,main>section,.hero>*{transition:none!important}}
+/* logos des plateformes : le surlignage passe juste sous le logo */
+.tiles a{position:relative;align-items:center;justify-content:center}
+.tiles a>[aria-hidden]{position:absolute;right:14px;top:50%;transform:translateY(-50%)}
+.tiles .hl{display:block;padding:0 0 11px!important;margin-bottom:-11px;background-position:0 100%!important;background-origin:border-box!important;background-clip:border-box!important}
+.tiles img{display:block;height:34px;width:auto}
+.tiles img[src*=youtube]{height:28px}.tiles img[src*=soundcloud]{height:24px}.tiles img[src*=bandcamp]{height:22px}
+/* menu « ... » des albums dans Collabs */
+#feats li{position:relative}
+#feats .more{justify-self:end;width:48px}
+#feats .menu{grid-area:auto}
+#feats .menu a{background:none;text-decoration:none}
+@media(max-width:700px){#feats .menu{top:52px}}
