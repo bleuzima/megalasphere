@@ -258,27 +258,64 @@ for (let p = 1; p <= PARALLELES; p++) {
   const n = Math.round(360 / ECART * r / MERIDIENS) * MERIDIENS || MERIDIENS;
   for (let i = 0; i < n; i++) dots.push([i / n * TAU, Math.sin(l), r]);
 }
-let size = 0, rot = 0, tilt = .35, vel = .0035, drag = null, seen = true, raf = 0;
+/* ouverture : les points montent en fumée, puis se rangent sur la sphère */
+const MONTEE = 2.7, RETARD = 1.7, FIN = MONTEE + RETARD; // en secondes
+const NIVEAUX = 8; // paliers de transparence
+const racine = document.documentElement;
+let fumee = racine.classList.contains('ouverture') ? 0 : FIN, avant = 0, vite = 1;
+for (let i = 0; i < 360 / ECART; i++) dots.push([i * ECART * Math.PI / 180, null]); // contour
+for (const d of dots) d.push(Math.random(), Math.random(), Math.random());
+const doux = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const enFumee = (x, y, [s1, s2, s3], alpha, e, R, c, voiles) => {
+  // x, y : place finale (-1 à 1, y vers le haut) ; le bas de la sphère se forme en premier
+  const u = (fumee - RETARD * (.4 * (y + 1) / 2 + .6 * s1)) / MONTEE;
+  if (u <= 0) return;
+  // cinq volutes fines qui montent du bas, ondulent et s'élargissent avec la hauteur
+  const k = doux(.42, 1, u), v = s3 * 5 | 0, g = (s3 * 5 % 1 + s2 - 1), m = Math.min(1, u * 1.15);
+  const h = -1.02 + 1.95 * m * (.72 + .28 * s2), H = (h + 1.02) / 1.95;
+  const boucle = h * (3.1 + v * .35) - fumee * 1.5 + v * 1.9;
+  const fx = H * (.5 * Math.sin(boucle) + .16 * Math.sin(boucle * 2.3 + v)) + g * (.03 + .3 * H * H) + (v - 2) * .1 * H + .2 * H * Math.sin(h * 2.2 + fumee * .9 - 1);
+  const fy = h + .11 * H * Math.cos(boucle * 1.7 + g * 2);
+  const o = alpha * doux(0, .22, u) * (.4 + .6 * k), w = e * (1 + (1 - k) * .7 * s2);
+  const X = c + (fx + (x - fx) * k) * R, Y = c - (fy + (y - fy) * k) * R, p = voiles[Math.min(NIVEAUX - 1, o * NIVEAUX | 0)];
+  p.moveTo(X + w, Y); p.arc(X, Y, w, 0, TAU);
+};
+let size = 0, rot = 0, tilt = .35, vel = fumee < FIN ? .016 : .0035, drag = null, seen = true, raf = 0;
 const draw = () => {
   const R = size * .47, c = size / 2, ct = Math.cos(tilt), st = Math.sin(tilt);
   const back = new Path2D(), front = new Path2D(), e = Math.max(.9, size / 420);
   const dot = (path, x, y, w) => { path.moveTo(x + w, y); path.arc(x, y, w, 0, TAU); };
-  for (const [a, y, r] of dots) {
-    const t = a + rot, z0 = r * Math.cos(t), z = y * st + z0 * ct;
-    dot(z < 0 ? back : front, c + r * Math.sin(t) * R, c - (y * ct - z0 * st) * R, z < 0 ? e * .7 : e);
+  const voiles = fumee < FIN && Array.from({ length: NIVEAUX }, () => new Path2D());
+  for (const [a, y, r, ...hasard] of dots) {
+    let X, Y, z = 1;
+    if (y === null) { X = Math.cos(a); Y = Math.sin(a); hasard.unshift(r); }
+    else { const t = a + rot, z0 = r * Math.cos(t); z = y * st + z0 * ct; X = r * Math.sin(t); Y = y * ct - z0 * st; }
+    const w = z < 0 ? e * .7 : e;
+    if (voiles) enFumee(X, Y, hasard, z < 0 ? .3 : 1, w, R, c, voiles);
+    else dot(z < 0 ? back : front, c + X * R, c - Y * R, w);
   }
-  for (let i = 0; i < 360 / ECART; i++) { const a = i * ECART * Math.PI / 180; dot(front, c + Math.cos(a) * R, c + Math.sin(a) * R, e); }
-  cx.clearRect(0, 0, size, size);
+  cx.clearRect(-cv.width, 0, 3 * cv.width, cv.height);
   cx.fillStyle = '#08b7e5';
+  if (voiles) { voiles.forEach((p, i) => { cx.globalAlpha = (i + 1) / NIVEAUX; cx.fill(p); }); return; }
   cx.globalAlpha = .3; cx.fill(back);
   cx.globalAlpha = 1; cx.fill(front);
 };
-const loop = () => {
+const loop = now => {
   raf = 0;
+  if (fumee < FIN) {
+    fumee += Math.min(.05, (now - (avant || now)) / 1000) * vite;
+    avant = now;
+    // la sphère se forme au centre de l'écran, puis rejoint sa place
+    cv.style.setProperty('--dx', racine.clientWidth / 2 - cv.offsetLeft - cv.clientWidth / 2 + 'px');
+    cv.style.setProperty('--dy', innerHeight / 2 - cv.offsetTop - cv.clientHeight / 2 + 'px');
+    if (fumee >= FIN) setTimeout(() => racine.classList.remove('ouverture'), 250);
+  }
   if (!drag) { rot += vel; vel += (.0035 - vel) * .03; }
   draw();
   if (seen && !calm.matches) raf = requestAnimationFrame(loop);
 };
+// un clic, une touche ou la molette accélère l'ouverture
+for (const t of ['pointerdown', 'keydown', 'wheel']) addEventListener(t, () => { vite = 5; }, { passive: true, once: true });
 const wake = () => { if (!raf) raf = requestAnimationFrame(loop); };
 const sizer = new ResizeObserver(() => {
   const dpr = Math.min(devicePixelRatio || 1, 2);

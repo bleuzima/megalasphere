@@ -13,7 +13,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=VT323&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<script>
+/* ouverture : seule la sphère est visible ; sauf lien direct vers une rubrique ou animations réduites. Au pire, le site s'affiche après 9 s. */
+if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  history.scrollRestoration = 'manual';
+  document.documentElement.classList.add('ouverture');
+  setTimeout(function () { document.documentElement.classList.remove('ouverture'); }, 9000);
+}
+</script>
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <a class="skip" href="#top" data-en="Skip to content">Aller au contenu</a>
@@ -143,6 +151,6 @@
     <p data-en="Music, artwork, videos, photos, trademarks and logos remain the property of their respective owners. Reproduction without permission is prohibited.">Musiques, pochettes, clips, photos, marques et logos restent la propriété de leurs titulaires respectifs. Toute reproduction sans autorisation est interdite.</p>
   </div>
 </footer>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

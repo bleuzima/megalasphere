@@ -124,3 +124,12 @@ header nav a{padding:8px 0;font:clamp(38px,min(12vw,7.4svh),52px)/1 var(--pixel)
 .tools{justify-self:auto}
 }
 @media(prefers-reduced-motion:reduce){#panneau{transition:none}}
+/* ouverture : la sphère seule, au centre, puis le site */
+header,footer,main>section:not(.hero),.hero>:not(canvas){transition:opacity .9s .25s,visibility 0s .25s}
+.hero{transition:border-color .9s .25s}
+#sphere{transition:transform 1.1s cubic-bezier(.6,0,.2,1)}
+.ouverture{overflow:hidden;scrollbar-gutter:stable}
+.ouverture :is(header,footer,main>section:not(.hero),.hero>:not(canvas),#disque){opacity:0;visibility:hidden;transition:none}
+.ouverture .hero{border-color:transparent;transition:none}
+.ouverture #sphere{transform:translate(var(--dx,0),var(--dy,0));transition:none}
+@media(prefers-reduced-motion:reduce){header,footer,main>section,.hero>*{transition:none!important}}
